@@ -1,8 +1,8 @@
 # 👛 Pocket Planner Pro
 
-> **Smart financial tracking made simple, secure, and fully customizable.**
+> **Smart financial tracking made simple and fully customizable.**
 
-Pocket Planner Pro is a feature-rich, single-page personal finance web application designed to help you manage your wealth, monitor daily spending, track investments, and plan for your financial future—all with a sleek, responsive UI and complete local data privacy.
+Pocket Planner Pro is a feature-rich, single-page personal finance web application designed to help you manage your wealth, monitor daily spending, track investments, and plan for your financial future—with a responsive UI and local browser storage.
 
 ---
 
@@ -16,7 +16,7 @@ Pocket Planner Pro is a feature-rich, single-page personal finance web applicati
 
 ## ✨ Key Features
 
-* **Secure Authentication**: Local username and 4-digit PIN protection keeping your financial data private.
+* **Local Account Lock**: Username and PIN sign-in with salted PIN hashing and failed-attempt throttling. This is a browser-side lock, not server-side authentication or row-level security.
 * **Comprehensive Dashboard**: Real-time overview of total balance, income, expenses, and quick budget tracking.
 * **Transaction Management**: Easily add, edit, categorize, and search income and expense records with custom date selection.
 * **Interactive Calendar View**: Visual day-by-day breakdown of cash flows, recurring expenses, and active goals.
@@ -25,6 +25,8 @@ Pocket Planner Pro is a feature-rich, single-page personal finance web applicati
 * **Savings Goals**: Set target amounts, track progress visually, and contribute funds dynamically.
 * **Subscriptions & Monthly EMIs**: Keep tabs on recurring bills, streaming services, and active loan schedules.
 * **Bank Accounts**: Manage multiple bank accounts, checking/savings balances, and account-specific ledgers.
+* **Project Timeline**: Plan project dates, milestones, and progress.
+* **AI Assistant**: Optionally connect an OpenAI, Gemini, or Anthropic API key for planner analysis and confirmed local updates. Dashboard context is sent to the selected provider only after consent.
 * **Customization & Themes**: 
   * Light, Dark, and System theme synchronization.
   * Fully customizable background gradients, color schemes, card tones, and navigation accents.
@@ -47,32 +49,43 @@ Pocket Planner Pro is a feature-rich, single-page personal finance web applicati
 
 ## 🚀 Getting Started
 
-Since this is a lightweight, client-side web application built with vanilla web technologies, you don't need any complex build steps or backend server setups to run it!
+This is a client-side web application built with vanilla web technologies. No build step is required.
 
 ### Prerequisites
 All you need is a modern web browser (Chrome, Firefox, Edge, or Safari).
 
-### Installation & Running Locally
+### Run Locally
 
 1. **Clone the repository:**
    ```bash
-   git clone [https://github.com/your-username/pocket-planner-pro.git](https://github.com/your-username/pocket-planner-pro.git)
-Navigate to the project directory:
-    Bash
+   git clone https://github.com/captianboomerang64-gif/financial-planner.git
+   cd financial-planner
+   ```
+2. **Start a local web server** (required for service workers and app installation):
+   ```bash
+   python3 -m http.server 8000
+   ```
+3. Open `http://localhost:8000` in a modern browser.
 
-    cd pocket-planner-pro
+### Install as an App
 
-    Open index.html:
-    Double-click index.html or open it directly in your favorite web browser. Alternatively, you can run it via a local development server (like Live Server in VS Code).
+Serve the site over HTTPS or from `localhost`, then use **Install app** in a supported browser or the browser's **Add to Home Screen** option. The service worker caches the app shell for offline launch. Provider-backed AI features and external libraries still require internet access.
 
-📁 Repository Structure
+### Publish with GitHub Pages
 
-    index.html — Main application file containing the full frontend layout, styling, and application logic
+In the repository's **Settings → Pages**, choose **Deploy from a branch**, select `main` and the `/ (root)` folder, then save. Once the site is published over HTTPS, open its URL and use the install option in the browser.
 
-    old index.html — Legacy version archive.
+### Repository Structure
 
-    testing.html — Experimental playground for new features and UI component tests.
+* `index.html` — Main application, layout, styling, and client-side logic
+* `manifest.webmanifest` — Installable-app metadata
+* `service-worker.js` — Offline app-shell cache
+* `icons/` — App launcher icons
+* `old-index.html` — Legacy version archive
+* `testing.html` — Experimental UI playground
 
-🔒 Privacy & Data Storage
+## 🔒 Privacy & Data Storage
 
-Pocket Planner Pro stores all your personal financial data securely inside your browser's localStorage (pp_pro_data). Your financial records never leave your device unless you choose to export them.
+Planner data is stored in this browser's `localStorage` (`pp_pro_data`). This storage is not encrypted, and the local PIN lock does not prevent someone with access to the browser profile from inspecting or changing the data. There is no server-side user isolation or row-level security.
+
+The AI assistant is optional. When enabled with explicit consent, it sends planner context and your message directly to the chosen AI provider. AI provider terms, retention policies, and usage charges apply. API keys and chat history are kept in the current page session and are not saved to the app's local storage. Do not enter bank passwords, payment credentials, or other secrets.
