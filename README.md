@@ -1,91 +1,75 @@
 # 👛 Pocket Planner Pro
 
-> **Smart financial tracking made simple and fully customizable.**
+> **Plan your finances, track your goals, and keep your projects moving.**
 
-Pocket Planner Pro is a feature-rich, single-page personal finance web application designed to help you manage your wealth, monitor daily spending, track investments, and plan for your financial future—with a responsive UI and local browser storage.
-
----
-
-## 📸 Preview
-
-![Pocket Planner Dashboard Login Screen]<img width="1366" height="667" alt="Screen Shot 2026-10-12 at 17 54 15-fullpage" src="https://github.com/user-attachments/assets/03f5d562-e08b-4615-a2d1-1c32170370ed" />
-<img width="1342" height="938" alt="Screen Shot 2026-10-12 at 18 03 10-fullpage" src="https://github.com/user-attachments/assets/9bf797ea-a974-4f90-8c00-3d5febaebfec" />
-
+Pocket Planner Pro is a responsive, single-page personal finance planner. It brings everyday money tracking, financial planning, project timelines, and optional AI assistance together in one installable web app. Planner data is stored locally in your browser.
 
 ---
 
-## ✨ Key Features
+## ✨ Features
 
-* **Local Account Lock**: Username and PIN sign-in with salted PIN hashing and failed-attempt throttling. This is a browser-side lock, not server-side authentication or row-level security.
-* **Comprehensive Dashboard**: Real-time overview of total balance, income, expenses, and quick budget tracking.
-* **Transaction Management**: Easily add, edit, categorize, and search income and expense records with custom date selection.
-* **Interactive Calendar View**: Visual day-by-day breakdown of cash flows, recurring expenses, and active goals.
-* **Advanced Analytics**: Clean data visualisations powered by **Chart.js** to monitor spending patterns.
-* **Investment Portfolio**: Track stocks, crypto, bonds, real estate, and mutual funds with profit/loss metrics.
-* **Savings Goals**: Set target amounts, track progress visually, and contribute funds dynamically.
-* **Subscriptions & Monthly EMIs**: Keep tabs on recurring bills, streaming services, and active loan schedules.
-* **Bank Accounts**: Manage multiple bank accounts, checking/savings balances, and account-specific ledgers.
-* **Project Timeline**: Plan project dates, milestones, and progress.
-* **AI Assistant**: Optionally connect an OpenAI, Gemini, or Anthropic API key for planner analysis and confirmed local updates. Dashboard context is sent to the selected provider only after consent.
-* **Customization & Themes**: 
-  * Light, Dark, and System theme synchronization.
-  * Fully customizable background gradients, color schemes, card tones, and navigation accents.
-  * Preset quick themes (Cosmic, Sunset, Ocean, Forest, Cyberpunk, etc.).
-* **PDF Reporting**: Export clean summary PDF reports using **jsPDF**
+### Money management
+- **Dashboard:** See balances, income, expenses, and budget progress at a glance.
+- **Transactions:** Add, edit, categorize, filter, and search income and expenses, with custom dates and configurable income/expense colors.
+- **Calendar:** Review day-by-day cash flow, recurring expenses, goals, and planner events.
+- **Analytics:** Explore spending patterns and financial summaries with Chart.js visualizations.
+- **Investments:** Track stocks, crypto, bonds, real estate, and mutual funds with portfolio and profit/loss metrics. Holdings are user-managed; live market data and broker/MCP connections are not included.
+- **Goals, subscriptions, and EMIs:** Track savings targets, recurring bills, and monthly loan payments.
+- **Bank accounts and folders:** Organize account balances, account-specific ledgers, and planner records.
 
----
+### Projects and personalization
+- **Interactive project timeline:** View project schedules, milestones, progress, and data markers in a responsive Gantt-style timeline.
+- **Appearance:** Choose light, dark, or system mode; customize backgrounds, colors, and presets. Background suggestions update the surrounding interface palette, including cards and navigation.
+- **Responsive interface:** Navigate the planner on desktop, tablet, and mobile, with interactive controls and polished transitions.
+- **PDF reports:** Export financial summaries using jsPDF.
 
-## 🛠️ Built With
-
-* **HTML5** & **CSS3** (with CSS Variables & Flexbox/Grid Layouts)
-* **JavaScript (ES6+)**
-* **Chart.js** (for graphical analytics)
-* **jsPDF** & **jsPDF-AutoTable** (for PDF report generation)
-* **Font Awesome 6.5.1** (for icons)
-* **Google Fonts (Inter)**
-* **Dicebear API** (for dynamic avatar generation)
+### Optional AI assistant
+Connect an OpenAI, Gemini, or Anthropic API key to ask questions about planner data, including transaction history, calendar, analytics, investments, goals, subscriptions, EMIs, bank accounts, projects, and folders. The assistant can prepare supported planner changes, such as adding calendar events. Review and confirm proposed actions before they are applied to local planner data. Provider requests require internet access; provider terms, retention policies, and usage charges may apply.
 
 ---
 
-## 🚀 Getting Started
+## 🖥️ Built with
 
-This is a client-side web application built with vanilla web technologies. No build step is required.
+- HTML5, CSS3, and vanilla JavaScript (ES6+)
+- Chart.js for analytics
+- jsPDF and jsPDF-AutoTable for reports
+- Font Awesome icons and Inter typography
 
-### Prerequisites
-All you need is a modern web browser (Chrome, Firefox, Edge, or Safari).
+---
 
-### Run Locally
+## 🚀 Run locally
 
-1. **Clone the repository:**
-   ```bash
-   git clone https://github.com/captianboomerang64-gif/financial-planner.git
-   cd financial-planner
-   ```
-2. **Start a local web server** (required for service workers and app installation):
-   ```bash
-   python3 -m http.server 8000
-   ```
-3. Open `http://localhost:8000` in a modern browser.
+No build step is required. Use a modern browser and a local web server (needed for service-worker features):
 
-### Install as an App
+```bash
+git clone https://github.com/captianboomerang64-gif/financial-planner.git
+cd financial-planner
+python3 -m http.server 8000
+```
 
-Serve the site over HTTPS or from `localhost`, then use **Install app** in a supported browser or the browser's **Add to Home Screen** option. The service worker caches the app shell for offline launch. Provider-backed AI features and external libraries still require internet access.
+Open <http://localhost:8000>.
+
+### Install and offline use
+
+Serve the app over HTTPS or from `localhost`, then use the browser's **Install app** or **Add to Home Screen** option. The service worker caches the app shell for offline launch. AI and externally hosted libraries or services may still need an internet connection. The app detects installed state and hides the install prompt when appropriate.
 
 ### Publish with GitHub Pages
 
-In the repository's **Settings → Pages**, choose **Deploy from a branch**, select `main` and the `/ (root)` folder, then save. Once the site is published over HTTPS, open its URL and use the install option in the browser.
+In **Settings → Pages**, choose **Deploy from a branch**, select `main` and the `/ (root)` folder, then save. Once published over HTTPS, open the site and install it through your browser.
 
-### Repository Structure
+### Main files
 
-* `index.html` — Main application, layout, styling, and client-side logic
-* `manifest.webmanifest` — Installable-app metadata
-* `service-worker.js` — Offline app-shell cache
-* `icons/` — App launcher icons
-* `old-index.html` — Legacy version archive
-* `testing.html` — Experimental UI playground
+- `index.html` — Application UI, styling, and client-side logic
+- `manifest.webmanifest` — Installable-app metadata
+- `service-worker.js` — Offline app-shell cache
+- `icons/` — App launcher icons
+- `old-index.html` — Legacy version archive
+- `testing.html` — Experimental UI playground
 
-## 🔒 Privacy & Data Storage
+---
 
-Planner data is stored in this browser's `localStorage` (`pp_pro_data`). This storage is not encrypted, and the local PIN lock does not prevent someone with access to the browser profile from inspecting or changing the data. There is no server-side user isolation or row-level security.
+## 🔒 Privacy and security notes
 
-The AI assistant is optional. When enabled with explicit consent, it sends planner context and your message directly to the chosen AI provider. AI provider terms, retention policies, and usage charges apply. API keys and chat history are kept in the current page session and are not saved to the app's local storage. Do not enter bank passwords, payment credentials, or other secrets.
+Planner records are stored in the browser's `localStorage` (`pp_pro_data`). This data is not encrypted. The username/PIN lock uses browser-side PIN hashing and failed-attempt throttling, but it is not server-side authentication, data encryption, or row-level security. Anyone with access to the browser profile may be able to inspect or modify locally stored data. This app does not provide server-side user isolation.
+
+The AI assistant is optional and requires your consent before planner context is shared with the selected provider. API keys and chat history are kept in the current page session rather than the app's local storage. Do not enter bank passwords, payment credentials, or other secrets.
